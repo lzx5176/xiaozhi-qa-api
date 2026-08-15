@@ -1,0 +1,17 @@
+# qa-api 本地覆盖配置（可选）
+# 会与 xiaozhi-server 的 config.yaml + data/.config.yaml 合并
+# 优先级：qa_config.yaml > data/.config.yaml > config.yaml
+
+qa_api:
+  host: 127.0.0.1
+  port: 8080
+
+log:
+  log_dir: ../qa-api/tmp
+  log_file: server.log
+
+# 如需覆盖默认模块，可在此指定：
+# selected_module:
+#   ASR: FunASR
+#   LLM: AliLLM
+#   TTS: EdgeTTS

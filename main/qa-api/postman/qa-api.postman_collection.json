@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "小智问答 API",
+    "description": "qa-api REST 接口示例集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "session_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "服务入口",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/"
+      }
+    },
+    {
+      "name": "健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "文本问答",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.session_id) {",
+              "    pm.collectionVariables.set('session_id', res.session_id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "你好，介绍一下你自己",
+              "type": "text"
+            },
+            {
+              "key": "output_format",
+              "value": "text",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{base_url}}/ask"
+      }
+    },
+    {
+      "name": "多轮对话",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "我刚才问了什么？",
+              "type": "text"
+            },
+            {
+              "key": "session_id",
+              "value": "{{session_id}}",
+              "type": "text"
+            },
+            {
+              "key": "output_format",
+              "value": "text",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{base_url}}/ask"
+      }
+    },
+    {
+      "name": "语音问答（需上传 WAV 文件）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.session_id) {",
+              "    pm.collectionVariables.set('session_id', res.session_id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "audio",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "output_format",
+              "value": "both",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{base_url}}/ask"
+      }
+    },
+    {
+      "name": "文本问答 + 语音回复",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "用一句话说晚安",
+              "type": "text"
+            },
+            {
+              "key": "output_format",
+              "value": "both",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{base_url}}/ask"
+      }
+    },
+    {
+      "name": "获取会话历史",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/session/{{session_id}}?include_system=false",
+          "host": ["{{base_url}}"],
+          "path": ["session", "{{session_id}}"],
+          "query": [
+            {
+              "key": "include_system",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "清除会话",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/session/{{session_id}}"
+      }
+    }
+  ]
+}
