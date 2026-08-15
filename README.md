@@ -18,8 +18,8 @@ cd main/xiaozhi-server
 pip install -r requirements.txt
 pip install -r ../qa-api/requirements.txt
 
-# 2. 配置 LLM（复制并编辑，勿提交密钥）
-#    main/xiaozhi-server/data/.config.yaml
+# 2. 配置 LLM（复制示例并编辑，勿提交密钥）
+#    cp main/xiaozhi-server/data/.config.yaml.example main/xiaozhi-server/data/.config.yaml
 
 # 3. 启动 qa-api
 cd ../qa-api
